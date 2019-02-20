@@ -13,4 +13,4 @@ The process of generating an SQL script that will perform database alterations i
 
 ### Deployment and cleanup
 
-Deployment and cleanup process details are here
+Deployment and cleanup process details are [here](https://github.com/blackducksoftware/hub-reporting-db-persistence/wiki/Deployment-and-Cleanup)
