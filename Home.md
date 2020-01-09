@@ -2,10 +2,16 @@
 
 ### Introduction
 
-Reporting database is synchronized with the bds_hub database. 
-That means that the data removed with the goal of keeping the system clean and well performing will no longer be accessible via reporting database.
+From Blackduck version 2019.10.0 there are following changes to the reporting database implementation:
 
-To allow data persistence bds_hub_report tables are duplicated into PDATA schema and triggers are generated to enable unidirectional data flow. I.e. INSERT and UPDATE operations will be propagated and DELETE and TRUNCATE will not.
+* Reporting database location changed to "reporting" schema in the "bds_hub" database.
+* Data in the reporting database is represented by materialized views.
+* ReportingDatabaseTransferJob is no longer present.
+* Materialized views are re-materialized on customer configurable schedule.
+
+This modification affected implementation of the reporting database persistence implementation.
+
+Location of the persistent reporting data is in bds_hub_report pdata schema.
 
 ### Build process
 
